@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aslında Hangi Programlama Dilisin? - Onedio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #f4f5f7;
+            --text-main: #111;
+            --text-muted: #666;
+            --onedio-blue: #4285f4;
+            --onedio-red: #E60005;
+            --onedio-yellow: #FFDE00;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            /* Ekran görüntüsündeki reklam giydirmesini simüle eden arka plan */
+            background: linear-gradient(90deg, #1a1b41 0%, #2a2c66 15%, #f4f5f7 15%, #f4f5f7 85%, #1a1b41 85%, #2a2c66 100%);
+            overflow-x: hidden;
+        }
+
+        /* Üst Navigasyon */
+        .top-nav {
+            background: #fff;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+        .nav-left a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        .nav-left a:hover { color: var(--text-main); }
+        .hamburger { font-size: 20px; cursor: pointer; color: var(--text-main); }
+
+        .logo { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; color: var(--text-main); position: absolute; left: 50%; transform: translateX(-50%); }
+        .logo span { background: var(--onedio-yellow); padding: 0 5px; }
+
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .login-btn { border: 1px solid var(--border-color); background: #fff; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 14px; cursor: pointer; }
+
+        /* Alt Navigasyon Bandı */
+        .sub-nav { background: #fff; height: 40px; display: flex; align-items: center; padding: 0 40px; gap: 15px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border-color); overflow-x: auto; white-space: nowrap; }
+        .sub-nav .highlight { color: var(--onedio-red); }
+
+        /* Ana İçerik Konteyneri */
+        .container { max-width: 1080px; margin: 0 auto; display: flex; gap: 30px; padding: 20px 0; }
+        .main-content { background: #fff; flex: 1; padding: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .sidebar { width: 300px; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Breadcrumb & Başlık */
+        .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+        h1 { font-size: 38px; font-weight: 800; line-height: 1.2; margin: 0 0 20px 0; letter-spacing: -1px; }
+
+        /* Yazar Bilgisi */
+        .author-box { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+        .author-avatar { width: 48px; height: 48px; border-radius: 50%; background: #ddd url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80') center/cover; }
+        .author-details { font-size: 14px; }
+        .author-name { font-weight: 700; color: var(--text-main); }
+        .author-title { color: var(--text-muted); }
+        .publish-date { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+        .article-desc { font-size: 18px; line-height: 1.6; color: #333; margin-bottom: 40px; }
+
+        /* Soruların Kapak Görseli ve Başlığı (Tamamen Teknik Görseller) */
+        .question-block { margin-bottom: 60px; padding-bottom: 30px; border-bottom: 1px solid var(--border-color); }
+        
+        .question-hero-img { 
+            width: 100%; 
+            height: 350px; 
+            object-fit: cover; 
+            margin-bottom: 20px; 
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .q-text { font-size: 22px; font-weight: 700; margin-bottom: 20px; line-height: 1.4; }
+
+        /* Şıklar - Orijinal Onedio Tasarımı */
+        .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .option {
+            background: #f9fafb; border: 2px solid transparent; padding: 25px 20px; font-size: 16px; font-weight: 600; cursor: pointer; border-radius: 8px; transition: all 0.2s ease; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 90px; box-shadow: inset 0 0 0 1px var(--border-color); position: relative;
+        }
+        .option:hover { box-shadow: inset 0 0 0 2px var(--text-main); background: #fff; }
+        .option.selected { box-shadow: inset 0 0 0 2px var(--onedio-blue); background: #eff6ff; color: var(--onedio-blue); }
+        .option.selected::after {
+            content: '✓'; position: absolute; top: 10px; right: 10px; background: var(--onedio-blue); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+        }
+
+        /* Sağ Taraf Önerilenler Kutusu */
+        .recommended-box { background: #f4f5f7; border-radius: 8px; padding: 20px; text-align: center; }
+        .recommended-box h3 { margin: 0 0 15px 0; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .recommended-btn { background: #4a8deb; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
+
+        /* Yüzen Aksiyon Butonları */
+        .floating-actions { position: fixed; right: calc(15% + 20px); top: 40%; display: flex; flex-direction: column; gap: 12px; }
+        .action-btn { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text-muted); transition: transform 0.2s; }
+        .action-btn:hover { transform: scale(1.1); color: var(--text-main); }
+        .feedback-badge { background: var(--onedio-red); color: white; writing-mode: vertical-rl; text-orientation: mixed; padding: 15px 5px; border-radius: 4px 0 0 4px; font-size: 12px; font-weight: bold; position: absolute; right: 0; top: -100px; cursor: pointer; }
+
+        /* Sonuç ve Yükleme */
+        .submit-section { text-align: center; margin-top: 40px; }
+        .submit-btn { background: var(--text-main); color: white; font-size: 18px; font-weight: 700; padding: 15px 40px; border: none; border-radius: 30px; cursor: pointer; display: none; }
+        #loading { display: none; font-size: 18px; font-weight: 600; margin-top: 20px; }
+
+        #result-screen { display: none; margin-top: 40px; padding-top: 40px; border-top: 5px solid var(--onedio-yellow); }
+        .res-title { font-size: 32px; font-weight: 800; color: var(--text-main); margin-bottom: 20px; }
+        .res-desc { font-size: 18px; line-height: 1.8; color: #444; }
+
+        @media (max-width: 1200px) { body { background: var(--primary-bg); } .floating-actions { right: 20px; } }
+        @media (max-width: 900px) { .container { flex-direction: column; padding: 0; } .sidebar { display: none; } .options-grid { grid-template-columns: 1fr; } .question-hero-img { height: 200px; } }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <span class="hamburger">☰</span>
+            <a href="#">TEST</a>
+            <a href="#">EV & YAŞAM</a>
+            <a href="#">GÜNDEM</a>
+            <a href="#">EĞLENCE</a>
+            <a href="#">YEMEK</a>
+            <a href="#">PARA</a>
+        </div>
+        <div class="logo">one<span>dio</span></div>
+        <div class="nav-right">
+            <span style="font-size: 18px; cursor: pointer;">🔍</span>
+            <button class="login-btn">Giriş Yap</button>
+        </div>
+    </header>
+
+    <div class="sub-nav">
+        <span class="highlight">Güncel Konular</span>
+        <span>Yaz Geldi 🌞</span>
+        <span>Survivor Kavga 🥊</span>
+        <span>Dizi Arıyorsan... 🎬</span>
+        <span>Zone Okey</span>
+        <span>Seri Diz</span>
+    </div>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="breadcrumb">Haberler > Test > Kariyer</div>
+            
+            <h1>Kodlara Fısıldayan İnsan: Aslında Hangi Programlama Dilisin?</h1>
+            
+            <div class="author-box">
+                <div class="author-avatar"></div>
+                <div class="author-details">
+                    <div><span class="author-name">Esra Nur Akbulut</span> - <span class="author-title">Onedio Üyesi</span></div>
+                    <div class="publish-date">25.04.2026 - 17:05</div>
+                </div>
+            </div>
+
+            <p class="article-desc">Karakterin, sabah alışkanlıkların ve boş zaman aktivitelerin aslında hangi syntax'a sahip olduğunu bas bas bağırıyor. 10 soruluk bu derin analizi çöz, içindeki gerçek geliştiriciyi ortaya çıkar!</p>
+
+            <div id="quiz-area">
+                
+                <div class="question-block" id="q1">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&h=400&q=80" alt="Bilgisayar ve Kahve" class="question-hero-img">
+                    <div class="q-text">1. Sabah yataktan kalkma ritüelin nasıldır?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(1, 'py', this)">Kahvemi yapıp güne telaşsız ve sakin başlarım.</div>
+                        <div class="option" onclick="selectOpt(1, 'js', this)">Telefonu elime alır, yataktan çıkmadan yarım saat 'doom scrolling' yaparım.</div>
+                        <div class="option" onclick="selectOpt(1, 'cpp', this)">Alarm çaldığı an ertemeden kalkar, disiplinle güne başlarım.</div>
+                        <div class="option" onclick="selectOpt(1, 'php', this)">Spontane bir şekilde kalkar, günün getirdiği akışa dalarım.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q2">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&h=400&q=80" alt="Klavye ve Ekran" class="question-hero-img">
+                    <div class="q-text">2. Boş vaktin var ve kafanı dağıtmak istiyorsun. Ne yaparsın?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(2, 'go', this)">Hızlı, esnek sporlarla uğraşırım veya dışarı çıkarım.</div>
+                        <div class="option" onclick="selectOpt(2, 'swift', this)">Elime bir enstrüman (mesela ukulele) alır, neşeli bir şeyler çalarım.</div>
+                        <div class="option" onclick="selectOpt(2, 'js', this)">Sosyal medyada kaybolur, yeni trendleri tüketirim.</div>
+                        <div class="option" onclick="selectOpt(2, 'rust', this)">Karmaşık bir bulmaca çözer veya yeni bir hobi edinirim.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q3">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&h=400&q=80" alt="Geliştirici Ekibi" class="question-hero-img">
+                    <div class="q-text">3. Bir takım projesindesin, senin rolün genelde ne olur?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(3, 'java', this)">Topluluklarda ekibi yöneten, görev dağılımı yapan lider kişi.</div>
+                        <div class="option" onclick="selectOpt(3, 'swift', this)">Kullanıcı arayüzünü ve deneyimini hızlıca ayağa kaldıran dinamik üye.</div>
+                        <div class="option" onclick="selectOpt(3, 'py', this)">Veri tarafını halleden ve takımdaki gerginliği esprilerle çözen kişi.</div>
+                        <div class="option" onclick="selectOpt(3, 'rust', this)">En karmaşık arka planı ve algoritmaları tek başına yazan sessiz kahraman.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q4">
+                    <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&h=400&q=80" alt="Gece Kodlama" class="question-hero-img">
+                    <div class="q-text">4. Hafta sonu planı yapıyoruz. Nereye gidiyoruz?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(4, 'rust', this)">Başka bir şehre (örneğin Ankara'ya) günübirlik kültür ve müze gezisi.</div>
+                        <div class="option" onclick="selectOpt(4, 'php', this)">Plansız, spontane gelişen ve kalabalık bir arkadaş grubuyla dışarı çıkmaca.</div>
+                        <div class="option" onclick="selectOpt(4, 'py', this)">Evde veya yurtta kalıp dinlenmek, kafa dinlemek en iyisi.</div>
+                        <div class="option" onclick="selectOpt(4, 'go', this)">Yeni teknolojileri denemek veya kariyerim için araştırma yapmak.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q5">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=800&h=400&q=80" alt="HTML Kodları" class="question-hero-img">
+                    <div class="q-text">5. Kod yazarken en takıntılı olduğun şey nedir?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(5, 'py', this)">Kesinlikle okunabilirlik. Girintiler (indentation) mükemmel olmalı.</div>
+                        <div class="option" onclick="selectOpt(5, 'rust', this)">Bellek yönetimi ve güvenlik. Asla sızıntı olmamalı!</div>
+                        <div class="option" onclick="selectOpt(5, 'go', this)">Minimalizm ve temiz yapı. Eşzamanlılık kusursuz olmalı.</div>
+                        <div class="option" onclick="selectOpt(5, 'js', this)">Sonuç odaklıyım. Çalışıyorsa çok da kurcalamaya gerek yok.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q6">
+                    <img src="https://images.unsplash.com/photo-1497316730643-415fac54a2af?auto=format&fit=crop&w=800&h=400&q=80" alt="Modern Ofis" class="question-hero-img">
+                    <div class="q-text">6. Hayalindeki çalışma ortamı hangisi?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(6, 'java', this)">Büyük, kurumsal, kuralları olan ve yükselme şansı net bir şirket.</div>
+                        <div class="option" onclick="selectOpt(6, 'js', this)">Sürekli yeni teknolojilerin denendiği, esnek saatli, rahat bir startup.</div>
+                        <div class="option" onclick="selectOpt(6, 'py', this)">Verilerle baş başa kaldığım, bana karışılmayan uzaktan (remote) bir iş.</div>
+                        <div class="option" onclick="selectOpt(6, 'cpp', this)">Donanımla veya çok düşük seviyeli sistemlerle iç içe olduğum bir laboratuvar.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q7">
+                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&w=800&h=400&q=80" alt="Terminal Kodları" class="question-hero-img">
+                    <div class="q-text">7. Aşırı zor bir hatayla (bug) karşılaştın ve saatlerdir çözülmüyor. Tepkin?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(7, 'js', this)">StackOverflow ve forumları alt üst eder, kopyala-yapıştır denerim.</div>
+                        <div class="option" onclick="selectOpt(7, 'cpp', this)">Baştan aşağı tüm satırları 'debug' modunda satır satır inatla incelerim.</div>
+                        <div class="option" onclick="selectOpt(7, 'java', this)">Dokümantasyonları baştan okur, resmi kaynaklardan sorunun kökenini ararım.</div>
+                        <div class="option" onclick="selectOpt(7, 'php', this)">Bilgisayarı kapatır, yürüyüşe çıkarım. Kafamı dağıtınca çözüm gelir.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q8">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&h=400&q=80" alt="Matrix Dijital Veri" class="question-hero-img">
+                    <div class="q-text">8. Sosyal ilişkilerde nasıl birisindir?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(8, 'php', this)">Herkesle kolayca kaynaşan, her ortama ayak uyduran konuşkan biri.</div>
+                        <div class="option" onclick="selectOpt(8, 'cpp', this)">Az ama öz insanla görüşen, sınırları belli, sadık bir dost.</div>
+                        <div class="option" onclick="selectOpt(8, 'swift', this)">Ortamlarda şıklığıyla ve estetik anlayışıyla öne çıkan kişi.</div>
+                        <div class="option" onclick="selectOpt(8, 'py', this)">Çatışmalardan uzak duran, uyumlu ve genelde arabulucu olan taraf.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q9">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&h=400&q=80" alt="Sunucu Odası" class="question-hero-img">
+                    <div class="q-text">9. Hangi ders veya konu ilgini daha çok çeker?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(9, 'rust', this)">Kriptografi, Sistem Güvenliği ve İşletim Sistemleri.</div>
+                        <div class="option" onclick="selectOpt(9, 'go', this)">Dağıtık Sistemler ve Mikroservis Mimarileri.</div>
+                        <div class="option" onclick="selectOpt(9, 'swift', this)">Web Programlama, Mobil Geliştirme, UI/UX tasarımı.</div>
+                        <div class="option" onclick="selectOpt(9, 'java', this)">Veritabanı Yönetim Sistemleri, Nesne Yönelimli Programlama.</div>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q10">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&h=400&q=80" alt="Geliştirici Ekranları" class="question-hero-img">
+                    <div class="q-text">10. Son soru: Hayat felsefeni hangi cümle özetler?</div>
+                    <div class="options-grid">
+                        <div class="option" onclick="selectOpt(10, 'go', this)">"İşleri basit tut, karmaşadan uzaklaş."</div>
+                        <div class="option" onclick="selectOpt(10, 'java', this)">"Planlı bir sistem, başarıya giden en güvenilir yoldur."</div>
+                        <div class="option" onclick="selectOpt(10, 'cpp', this)">"Eğer bir işi yapacaksan, en mükemmelini yapmalısın."</div>
+                        <div class="option" onclick="selectOpt(10, 'php', this)">"Hata yapmaktan korkma, önemli olan hızlıca düzeltmektir."</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="submit-section">
+                <button class="submit-btn" id="submit-btn" onclick="calculateResult()">SONUCU GÖR</button>
+                <div id="loading">Sonuçlar derleniyor...</div>
+            </div>
+
+            <div id="result-screen">
+                <div class="res-title" id="res-title"></div>
+                <div class="res-desc" id="res-desc"></div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="recommended-box">
+                <h3><span style="font-size: 20px;">↗</span> Sana Özel Seçtiklerimiz</h3>
+                <button class="recommended-btn">Daha Fazla Sana Özel İçerikler →</button>
+            </div>
+            
+            <div class="floating-actions">
+                <div class="feedback-badge">Görüş Bildir</div>
+                <button class="action-btn" title="Kaydet">🔖</button>
+                <button class="action-btn" title="Yorum Yap">💬</button>
+                <button class="action-btn" title="Paylaş">🔗</button>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        let answers = {};
+        const totalQuestions = 10;
+
+        function selectOpt(qNum, lang, el) {
+            answers[qNum] = lang;
+            const options = document.querySelectorAll(`#q${qNum} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            
+            if (Object.keys(answers).length === totalQuestions) {
+                document.getElementById('submit-btn').style.display = 'inline-block';
+            }
+            
+            if (qNum < totalQuestions) {
+                setTimeout(() => {
+                    document.getElementById(`q${qNum + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 200);
+            }
+        }
+
+        function calculateResult() {
+            document.getElementById('submit-btn').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            let counts = { py: 0, js: 0, cpp: 0, java: 0, go: 0, swift: 0, rust: 0, php: 0 };
+            for (let key in answers) {
+                if(counts[answers[key]] !== undefined) {
+                    counts[answers[key]]++;
+                }
+            }
+            let winner = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+            
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('quiz-area').style.display = 'none';
+                showResultContent(winner);
+                const resScreen = document.getElementById('result-screen');
+                resScreen.style.display = 'block';
+                resScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1200);
+        }
+
+        function showResultContent(winner) {
+            const title = document.getElementById('res-title');
+            const desc = document.getElementById('res-desc');
+            
+            const results = {
+                py: {
+                    t: "Sen Tam Bir Python'sın!",
+                    d: "Senin için hayatta her şey temiz, sade ve okunabilir olmalı. Gereksiz dramalardan ve karmaşıklıktan nefret ediyorsun. Pratik zekanla herkesin takıldığı sorunları o kadar pratik çözüyorsun ki dışarıdan büyü yapıyorsun sanıyorlar.<br><br>Geniş bir vizyonun var; yeri geldiğinde veri bilimine derinlemesine dalıyor, yeri geldiğinde eline ukulele alıp sanatla kafanı boşaltabiliyorsun. Az kod, çok iş felsefesiyle hayatın tadını çıkaran, ortamların o cool ismisin!"
+                },
+                js: {
+                    t: "Sen Tam Bir JavaScript'sin!",
+                    d: "Yerinde duramayan, dinamik, bazen biraz kaotik ama kesinlikle vazgeçilmez bir karaktersin! Senin enerjine yetişmek zor. Güncel kalmayı seviyorsun; telefon elinde 'doom scrolling' yaparken bile aklının bir köşesinde hep yeni fikirler uçuşuyor.<br><br>Her ortama (mobil, web) anında uyum sağlayabiliyorsun. Girdiğin ortamda dikkat çekiyorsun çünkü sen yoksan eğlence hep bir eksik kalıyor. Hızlı yaşa, bol bol 'console.log' at ve anın tadını çıkar!"
+                },
+                cpp: {
+                    t: "Sen Kesinlikle C++'sın!",
+                    d: "Senin kitabında disiplin, mantık ve mükemmellik yazar. Herkesin cesaret edemediği, o zorlu ve derin sulara girmekten çekinmiyorsun. Otomata teorileri veya ağır sinyal işlemleri senin için sadece çözülmesi zevkli birer bulmaca.<br><br>Buz pateni gibi hem zarafet hem de inanılmaz bir kas hafızası gerektiren şeyler tam sana göre. İnsanlar seni ilk başta biraz sert bulabilir, ancak seni tanıdıkça altındaki o inanılmaz güçlü, sağlam yapıyı görüyorlar."
+                },
+                java: {
+                    t: "Sen Tam Bir Java'sın (Veya C#)!",
+                    d: "Sen tam bir lider ve organizasyon dehasısın! Hayatında Nesne Yönelimli bir yaklaşım var; her şeyin bir sınıfı, yeri ve kuralları var. Yurt odasında mühendis arkadaşlarınla yaptığın o sabah kritikleri bile senin o planlı yapının bir parçası.<br><br>IEEE gibi kulüplerde aktif rol almak, stajlarını aylar öncesinden planlamak senin doğanda var. Güvenilirliğinle her projenin kolonlarını sen dikiyorsun. Hayatında hatalara yer yok; adımlarını her zaman sağlam atıyorsun."
+                },
+                go: {
+                    t: "Sen Tam Bir Go Dilisin!",
+                    d: "Sadelik ve hız senin göbek adın. Karmaşık işleri o kadar minimal bir şekilde çözüyorsun ki insanlar sana hayran kalıyor. Hayatında gereksiz eşyalara, toksik insanlara ve yavaşlığa asla yer yok.<br><br>Aynı anda birden fazla işi (concurrency) mükemmel bir şekilde yürütebiliyorsun. Temiz yapın ve pratikliğin seni geleceğin en çok aranan isimlerinden biri yapıyor."
+                },
+                swift: {
+                    t: "Sen Estetiğin Dili: Swift'sin!",
+                    d: "Senin dünyanda her şey şık, akıcı ve mükemmel bir deneyime sahip olmalı. Estetiğe ve kaliteye inanılmaz bir önem veriyorsun. Yaptığın işin sadece çalışması yetmez, aynı zamanda göze de mükemmel hitap etmesi gerekir.<br><br>Arkadaş gruplarında premium bir hava estiriyor, karizmanla herkesi büyülüyorsun. Hızlı, güvenli ve kesinlikle tarz sahibisin!"
+                },
+                rust: {
+                    t: "Sen Tam Bir Rust'sın!",
+                    d: "Senin için güvenlik ve sağlamlık her şeyden önce gelir. Hayatında belirsizliğe yer yok. Bir işi yapıyorsan, o işin asla çökmemesi ve kusursuz çalışması gerekir.<br><br>İnsanlar seni biraz takıntılı veya detaycı bulabilir ama hata affetmeyen bu dünyada senin bu titizliğin aslında en büyük güvence. Zorlukların üzerine gitmeyi ve onları en temelden çözmeyi seviyorsun."
+                },
+                php: {
+                    t: "Sen Hayatta Kalma Uzmanı: PHP'sin!",
+                    d: "Sen tam bir hayatta kalma uzmanısın! Herkes senin modanın geçtiğini düşünse de, sen internetin yarısını ayakta tutan o gizli güçsün. Spontane yaşamın getirdiği kaosu seviyorsun ve her duruma hızlıca adapte olabiliyorsun.<br><br>Hata yapmaktan korkmuyor, yolda düzeltip işleri tıkır tıkır yürütmeye devam ediyorsun. Pratik çözümlerinle ortamların o vazgeçilmez emektarısın!"
+                }
+            };
+
+            title.innerHTML = results[winner].t;
+            desc.innerHTML = results[winner].d;
+        }
+    </script>
+</body>
+</html>
